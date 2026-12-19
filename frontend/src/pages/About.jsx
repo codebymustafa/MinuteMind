@@ -100,6 +100,7 @@ function About() {
       {/* About MinuteMind */}
       <section className="mm-about-hero">
         <div className="container">
+
           <motion.div
             className="mm-about-intro"
             initial={{ opacity: 0, y: 18 }}
@@ -107,22 +108,28 @@ function About() {
             transition={{ duration: 0.45 }}
           >
             <span className="mm-about-eyebrow">About MinuteMind</span>
+
             <h1 className="mm-about-title mt-2 mb-4">
               Clarity from every recording, without the time sink.
             </h1>
+
             <p className="mm-about-lead mb-3">
               People regularly have to consume lengthy videos, lectures,
-              meetings, interviews, and recordings, yet rarely have enough time
-              to watch or listen to everything from start to finish.
+              meetings, interviews, and documents, yet rarely have enough
+              time to watch, listen, or read everything from start to finish.
             </p>
+
             <p className="mm-about-body mb-0">
-              MinuteMind is an AI-powered video and audio intelligence assistant
-              designed to convert supported recordings into structured,
-              searchable, and actionable information. Instead of scrubbing
-              through timelines, you get clear summaries, linked timestamps,
-              meeting insights, and grounded answers in one place.
+              MinuteMind is an AI-powered universal content intelligence
+              platform designed to transform supported audio, video,
+              YouTube links, and documents into structured, searchable,
+              and actionable information. Instead of spending hours
+              consuming content, you get clear summaries, timestamped
+              insights, key information, and grounded AI-powered answers
+              in one place.
             </p>
           </motion.div>
+
         </div>
       </section>
 
@@ -209,19 +216,22 @@ function About() {
               <div className="col-12 col-lg-5">
                 <div className="mm-dev-contact">
                   <h3 className="mm-dev-contact-title mb-3">
-                    Contact Information (Placeholder)
+                    Developer Contact
                   </h3>
+
                   <div className="mm-contact-item">
                     <Mail size={16} />
-                    <span>[Email placeholder — to be added]</span>
+                    <span>mustafaazeem270@gmail.com</span>
                   </div>
+
                   <div className="mm-contact-item">
                     <Globe size={16} />
-                    <span>[Portfolio / Website placeholder]</span>
+                    <span>github.com/codebymustafa</span>
                   </div>
+
                   <div className="mm-contact-item mb-0">
                     <MapPin size={16} />
-                    <span>[Location placeholder]</span>
+                    <span>Karachi, Pakistan</span>
                   </div>
                 </div>
               </div>
