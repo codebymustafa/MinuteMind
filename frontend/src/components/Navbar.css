@@ -1,0 +1,101 @@
+.mm-navbar {
+  background-color: rgba(238, 229, 212, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--mm-border);
+  z-index: 1030;
+}
+
+.mm-navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 74px;
+}
+
+.mm-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 1.3rem;
+  color: var(--mm-green);
+}
+
+.mm-brand:hover {
+  color: var(--mm-green);
+}
+
+.mm-brand-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background-color: var(--mm-green);
+  color: var(--mm-cream);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mm-nav-link {
+  position: relative;
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: var(--mm-text-muted);
+  padding: 0.35rem 0;
+  transition: color 0.2s ease;
+}
+
+.mm-nav-link:hover,
+.mm-nav-link.active {
+  color: var(--mm-green);
+}
+
+.mm-nav-link.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2.5px;
+  border-radius: 2px;
+  background-color: var(--mm-coral);
+}
+
+.mm-nav-login {
+  padding: 0.55rem 1.25rem;
+  font-size: 0.95rem;
+}
+
+.mm-mobile-toggle {
+  background: transparent;
+  border: 1.5px solid var(--mm-border);
+  border-radius: 10px;
+  color: var(--mm-green);
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.mm-mobile-drawer {
+  overflow: hidden;
+  background-color: var(--mm-cream-light);
+  border-bottom: 1px solid var(--mm-border);
+}
+
+.mm-mobile-link {
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  font-weight: 600;
+  color: var(--mm-text-muted);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.mm-mobile-link:hover,
+.mm-mobile-link.active {
+  background-color: rgba(29, 74, 53, 0.08);
+  color: var(--mm-green);
+}

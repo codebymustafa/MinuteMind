@@ -1,0 +1,174 @@
+.mm-about-hero {
+  padding: 4.5rem 0 3.5rem;
+}
+
+.mm-about-intro {
+  max-width: 760px;
+}
+
+.mm-about-eyebrow {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mm-coral);
+}
+
+.mm-about-title {
+  font-size: clamp(2.1rem, 4vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.12;
+}
+
+.mm-about-lead {
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--mm-green);
+  line-height: 1.6;
+}
+
+.mm-about-body {
+  font-size: 1rem;
+  color: var(--mm-text-muted);
+  line-height: 1.7;
+}
+
+.mm-about-section {
+  padding: 4rem 0;
+}
+
+.mm-about-alt {
+  background-color: var(--mm-cream-light);
+  border-top: 1px solid var(--mm-border);
+  border-bottom: 1px solid var(--mm-border);
+}
+
+.mm-about-heading {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 800;
+}
+
+.mm-about-card {
+  background-color: var(--mm-cream);
+  border: 1px solid var(--mm-border);
+  border-radius: 16px;
+  padding: 1.5rem;
+}
+
+.mm-about-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background-color: rgba(29, 74, 53, 0.1);
+  color: var(--mm-green);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mm-about-card-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.mm-about-card-text {
+  font-size: 0.94rem;
+  color: var(--mm-text-muted);
+  line-height: 1.6;
+}
+
+.mm-audience-card {
+  background-color: var(--mm-cream-light);
+  border: 1px solid var(--mm-border);
+  border-radius: 14px;
+  padding: 1.35rem;
+}
+
+.mm-audience-icon {
+  color: var(--mm-coral);
+}
+
+.mm-audience-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.mm-audience-text {
+  font-size: 0.9rem;
+  color: var(--mm-text-muted);
+  line-height: 1.55;
+}
+
+/* Developer Section */
+.mm-dev-box {
+  background-color: var(--mm-green);
+  color: var(--mm-cream);
+  border-radius: 20px;
+  padding: 2.5rem;
+}
+
+.mm-dev-badge {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background-color: var(--mm-coral);
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.mm-dev-name {
+  color: var(--mm-cream);
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.mm-dev-tagline {
+  color: var(--mm-coral);
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.mm-dev-bio {
+  color: rgba(238, 229, 212, 0.85);
+  line-height: 1.65;
+  max-width: 540px;
+}
+
+.mm-dev-contact {
+  background-color: rgba(238, 229, 212, 0.08);
+  border: 1px solid rgba(238, 229, 212, 0.16);
+  border-radius: 14px;
+  padding: 1.5rem;
+}
+
+.mm-dev-contact-title {
+  color: var(--mm-cream);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.mm-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: rgba(238, 229, 212, 0.82);
+  font-size: 0.92rem;
+  margin-bottom: 0.85rem;
+}
+
+@media (max-width: 767.98px) {
+  .mm-about-hero {
+    padding: 3rem 0 2.5rem;
+  }
+
+  .mm-about-section {
+    padding: 3rem 0;
+  }
+
+  .mm-dev-box {
+    padding: 1.75rem;
+  }
+}

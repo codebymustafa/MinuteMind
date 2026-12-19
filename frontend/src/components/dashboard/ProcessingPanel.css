@@ -1,0 +1,114 @@
+.mm-processing-card {
+  background-color: var(--mm-green);
+  color: var(--mm-cream);
+  border-radius: 18px;
+  padding: 1.5rem;
+  box-shadow: 0 18px 36px rgba(29, 74, 53, 0.16);
+}
+
+.mm-proc-badge {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background-color: rgba(242, 70, 46, 0.22);
+  color: #FF8E7D;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.mm-proc-title {
+  color: var(--mm-cream);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.mm-proc-percent {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--mm-coral);
+}
+
+.mm-proc-waveform {
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 0.5rem 0.25rem;
+}
+
+.mm-proc-bar {
+  flex: 1;
+  border-radius: 999px;
+  background-color: rgba(238, 229, 212, 0.38);
+  transform-origin: center;
+}
+
+.mm-proc-track {
+  height: 8px;
+  background-color: rgba(238, 229, 212, 0.16);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.mm-proc-fill {
+  height: 100%;
+  background-color: var(--mm-coral);
+  border-radius: 999px;
+}
+
+.mm-proc-status {
+  font-size: 0.9rem;
+  color: rgba(238, 229, 212, 0.86);
+}
+
+.mm-proc-stages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.mm-proc-stage {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background-color: rgba(238, 229, 212, 0.08);
+  color: rgba(238, 229, 212, 0.55);
+}
+
+.mm-proc-stage.current {
+  background-color: rgba(242, 70, 46, 0.22);
+  color: #FFFFFF;
+}
+
+.mm-proc-stage.done {
+  background-color: rgba(238, 229, 212, 0.16);
+  color: var(--mm-cream);
+}
+
+.mm-stage-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: rgba(238, 229, 212, 0.35);
+}
+
+.mm-spin {
+  animation: mmSpin 1s linear infinite;
+}
+
+@keyframes mmSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

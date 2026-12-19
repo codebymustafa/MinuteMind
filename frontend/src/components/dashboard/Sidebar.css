@@ -1,0 +1,231 @@
+.mm-sidebar {
+  width: 268px;
+  background-color: var(--mm-green);
+  color: var(--mm-cream);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  flex-shrink: 0;
+  border-right: 1px solid rgba(238, 229, 212, 0.12);
+  z-index: 1040;
+}
+
+.mm-sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.25rem 1rem;
+}
+
+.mm-sidebar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--mm-cream);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
+.mm-sidebar-brand:hover {
+  color: var(--mm-cream);
+}
+
+.mm-sidebar-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background-color: var(--mm-coral);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mm-sidebar-close {
+  background: transparent;
+  border: 1px solid rgba(238, 229, 212, 0.25);
+  border-radius: 8px;
+  color: var(--mm-cream);
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.mm-sidebar-actions {
+  padding: 0 1.25rem 1rem;
+}
+
+.mm-sidebar-new-btn {
+  width: 100%;
+  background-color: var(--mm-coral);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 10px;
+  padding: 0.65rem 1rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.mm-sidebar-new-btn:hover {
+  background-color: var(--mm-coral-hover);
+  transform: translateY(-1px);
+}
+
+.mm-sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.25rem 0.9rem 1rem;
+}
+
+.mm-sidebar-section-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(238, 229, 212, 0.52);
+  padding: 0 0.5rem 0.45rem;
+}
+
+.mm-sidebar-nav-item {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: rgba(238, 229, 212, 0.82);
+  padding: 0.6rem 0.75rem;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  text-align: left;
+}
+
+.mm-sidebar-nav-item:hover,
+.mm-sidebar-nav-item.active {
+  background-color: rgba(238, 229, 212, 0.12);
+  color: #FFFFFF;
+}
+
+.mm-sidebar-history {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.mm-history-item {
+  width: 100%;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 0.55rem 0.7rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  text-align: left;
+  color: rgba(238, 229, 212, 0.78);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.mm-history-item:hover {
+  background-color: rgba(238, 229, 212, 0.08);
+  color: #FFFFFF;
+}
+
+.mm-history-item.active {
+  background-color: rgba(238, 229, 212, 0.14);
+  border-color: rgba(238, 229, 212, 0.2);
+  color: #FFFFFF;
+}
+
+.mm-history-icon {
+  margin-top: 2px;
+  flex-shrink: 0;
+  color: var(--mm-coral);
+}
+
+.mm-history-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.mm-history-title {
+  font-size: 0.86rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mm-history-date {
+  font-size: 0.74rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: rgba(238, 229, 212, 0.58);
+}
+
+.mm-sidebar-footer {
+  padding: 0.9rem;
+  border-top: 1px solid rgba(238, 229, 212, 0.14);
+}
+
+.mm-sidebar-profile {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: 10px;
+  background-color: rgba(238, 229, 212, 0.08);
+}
+
+.mm-profile-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background-color: var(--mm-cream);
+  color: var(--mm-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mm-profile-name {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--mm-cream);
+}
+
+.mm-profile-role {
+  font-size: 0.74rem;
+  color: rgba(238, 229, 212, 0.65);
+}
+
+@media (max-width: 991.98px) {
+  .mm-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+  }
+
+  .mm-sidebar.open {
+    transform: translateX(0);
+  }
+}

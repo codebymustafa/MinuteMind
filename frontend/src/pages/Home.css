@@ -1,0 +1,293 @@
+.mm-hero {
+  padding: 4.5rem 0 5rem;
+}
+
+.mm-hero-badge {
+  display: inline-block;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background-color: rgba(29, 74, 53, 0.09);
+  color: var(--mm-green);
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+}
+
+.mm-hero-title {
+  font-size: clamp(2.5rem, 5vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.08;
+}
+
+.mm-hero-quote {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--mm-coral);
+}
+
+.mm-hero-subtitle {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--mm-text-muted);
+  max-width: 520px;
+}
+
+/* Hero Visual Card */
+.mm-visual-card {
+  background-color: var(--mm-cream-light);
+  border: 1px solid var(--mm-border);
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 24px 48px rgba(29, 74, 53, 0.09);
+}
+
+.mm-visual-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--mm-border);
+}
+
+.mm-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.mm-dot-coral {
+  background-color: var(--mm-coral);
+}
+
+.mm-dot-green {
+  background-color: var(--mm-green);
+}
+
+.mm-visual-filename {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--mm-green);
+}
+
+.mm-visual-duration {
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  background-color: rgba(29, 74, 53, 0.08);
+  color: var(--mm-green);
+}
+
+.mm-waveform {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 1rem 0.25rem;
+}
+
+.mm-wave-bar {
+  flex: 1;
+  border-radius: 999px;
+  background-color: rgba(29, 74, 53, 0.28);
+  transform-origin: center;
+}
+
+.mm-wave-bar.active {
+  background-color: var(--mm-coral);
+}
+
+.mm-mini-panel {
+  background-color: var(--mm-cream);
+  border: 1px solid var(--mm-border);
+  border-radius: 14px;
+  padding: 1rem;
+  height: 100%;
+}
+
+.mm-mini-panel-green {
+  background-color: var(--mm-green);
+  color: var(--mm-cream);
+  border-color: var(--mm-green);
+}
+
+.mm-mini-label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.mm-timestamp-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+}
+
+.mm-ts-badge {
+  background-color: var(--mm-coral);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.72rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.mm-ts-text {
+  color: var(--mm-text-muted);
+  line-height: 1.35;
+}
+
+.mm-task-list {
+  padding-left: 1.1rem;
+  font-size: 0.82rem;
+  color: rgba(238, 229, 212, 0.9);
+  line-height: 1.55;
+}
+
+/* Shared Section Styles */
+.mm-section {
+  padding: 4.5rem 0;
+}
+
+.mm-section-header {
+  max-width: 620px;
+}
+
+.mm-eyebrow {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mm-coral);
+}
+
+.mm-section-title {
+  font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+  font-weight: 800;
+}
+
+.mm-section-subtitle {
+  color: var(--mm-text-muted);
+  font-size: 1.02rem;
+}
+
+/* Feature Cards */
+.mm-feature-card {
+  background-color: var(--mm-cream-light);
+  border: 1px solid var(--mm-border);
+  border-radius: 16px;
+  padding: 1.75rem;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.mm-feature-card:hover {
+  box-shadow: 0 16px 32px rgba(29, 74, 53, 0.08);
+  border-color: rgba(29, 74, 53, 0.28);
+}
+
+.mm-feature-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background-color: rgba(29, 74, 53, 0.09);
+  color: var(--mm-green);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mm-feature-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.mm-feature-desc {
+  color: var(--mm-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* How It Works */
+.mm-how-section {
+  background-color: var(--mm-cream-light);
+  border-top: 1px solid var(--mm-border);
+  border-bottom: 1px solid var(--mm-border);
+}
+
+.mm-step-card {
+  background-color: var(--mm-cream);
+  border: 1px solid var(--mm-border);
+  border-radius: 16px;
+  padding: 1.75rem;
+}
+
+.mm-step-number {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--mm-coral);
+}
+
+.mm-step-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background-color: var(--mm-green);
+  color: var(--mm-cream);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mm-step-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.mm-step-desc {
+  color: var(--mm-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Final CTA */
+.mm-cta-section {
+  padding: 4.5rem 0 5rem;
+}
+
+.mm-cta-box {
+  background-color: var(--mm-green);
+  color: var(--mm-cream);
+  border-radius: 22px;
+  padding: 3.5rem 1.75rem;
+}
+
+.mm-cta-title {
+  color: var(--mm-cream);
+  font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+  font-weight: 800;
+}
+
+.mm-cta-subtitle {
+  color: rgba(238, 229, 212, 0.82);
+  max-width: 540px;
+  font-size: 1.02rem;
+}
+
+@media (max-width: 767.98px) {
+  .mm-hero {
+    padding: 3rem 0 3.5rem;
+  }
+
+  .mm-section {
+    padding: 3.25rem 0;
+  }
+}

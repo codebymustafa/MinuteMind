@@ -1,0 +1,77 @@
+.mm-footer {
+  background-color: var(--mm-green);
+  color: var(--mm-cream);
+  padding: 3.5rem 0 2.5rem;
+}
+
+.mm-footer-top {
+  border-bottom: 1px solid rgba(238, 229, 212, 0.16);
+}
+
+.mm-footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: var(--mm-cream);
+}
+
+.mm-footer-brand:hover {
+  color: var(--mm-cream);
+}
+
+.mm-footer-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background-color: var(--mm-coral);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mm-footer-desc {
+  color: rgba(238, 229, 212, 0.78);
+  font-size: 0.92rem;
+  max-width: 340px;
+}
+
+.mm-footer-link {
+  color: rgba(238, 229, 212, 0.85);
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
+}
+
+.mm-footer-link:hover {
+  color: #FFFFFF;
+}
+
+.mm-footer-login {
+  color: var(--mm-coral);
+  font-weight: 600;
+}
+
+.mm-footer-login:hover {
+  color: #FF6B57;
+}
+
+.mm-footer-copy {
+  color: rgba(238, 229, 212, 0.7);
+  font-size: 0.88rem;
+}
+
+.mm-developer-name {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--mm-cream);
+}
+
+.mm-developer-tagline {
+  font-size: 0.84rem;
+  color: rgba(238, 229, 212, 0.72);
+}
