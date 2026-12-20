@@ -1,3 +1,4 @@
+
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
@@ -20,9 +21,14 @@ const __dirname = path.dirname(__filename);
 dotenv.config({ path: path.resolve(__dirname, '../.env') });
 
 const app = express();
+
+// Trust SnapDeploy reverse proxy
+app.set('trust proxy', 1);
+
 const PORT = process.env.PORT || 5000;
 
 app.use(helmet());
+
 app.use(
   cors({
     origin: process.env.FRONTEND_URL || 'http://localhost:5173',
@@ -30,6 +36,7 @@ app.use(
     exposedHeaders: ['Content-Disposition'],
   })
 );
+
 app.use(express.json({ limit: '1mb' }));
 app.use(cookieParser());
 
@@ -55,22 +62,29 @@ app.use((err, req, res, next) => {
       message: `Uploaded file exceeds the ${maxMb} MB limit.`,
     });
   }
+
   if (err?.message && err.message.includes('Unsupported file type')) {
     return res.status(400).json({
       message: err.message,
     });
   }
+
   console.error('Unhandled server error:', err?.message || err);
-  return res.status(500).json({ message: 'An unexpected server error occurred' });
+
+  return res.status(500).json({
+    message: 'An unexpected server error occurred',
+  });
 });
 
 async function startServer() {
   try {
     await connectDB();
+
     if (process.env.NODE_ENV !== 'production') {
       await UserSession.deleteMany({});
       console.log('Development sessions cleared on startup');
     }
+
     await seedDemoUser();
     await recoverInterruptedJobs();
 
@@ -81,6 +95,7 @@ async function startServer() {
     const shutdown = () => {
       server.close(() => process.exit(0));
     };
+
     process.on('SIGTERM', shutdown);
     process.on('SIGINT', shutdown);
   } catch (error) {

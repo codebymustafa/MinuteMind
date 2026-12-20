@@ -1,3 +1,4 @@
+
 import fs from 'fs';
 import path from 'path';
 import Recording from '../models/Recording.js';
@@ -56,7 +57,8 @@ export async function getRecordings(req, res) {
     const formatted = recordings.map(formatRecordingSummary);
 
     return res.status(200).json({ recordings: formatted });
-  } catch {
+  } catch (error) {
+    console.error('Failed to load recordings:', error.message);
     return res.status(500).json({ message: 'Failed to load recordings' });
   }
 }
@@ -105,7 +107,8 @@ export async function getRecordingById(req, res) {
         processingMetadata: analysis?.processingMetadata || null,
       },
     });
-  } catch {
+  } catch (error) {
+    console.error('Failed to load recording:', error.message);
     return res.status(500).json({ message: 'Failed to load recording' });
   }
 }
@@ -133,9 +136,7 @@ export async function createRecording(req, res) {
     }
 
     const parsedDuration =
-      typeof Number(durationSeconds) === 'number' &&
-      Number.isFinite(Number(durationSeconds)) &&
-      Number(durationSeconds) > 0
+      Number.isFinite(Number(durationSeconds)) && Number(durationSeconds) > 0
         ? Math.round(Number(durationSeconds))
         : null;
 
@@ -177,22 +178,34 @@ export async function createRecording(req, res) {
     return res.status(201).json({
       recording: formatRecordingSummary(recording),
     });
-  } catch {
-    return res.status(500).json({ message: 'Failed to save recording' });
+  } catch (error) {
+    console.error('Failed to save recording:', error);
+
+    return res.status(500).json({
+      message: 'Failed to save recording',
+      error:
+        process.env.NODE_ENV === 'production'
+          ? undefined
+          : error.message,
+    });
   }
 }
 
 export async function renameRecording(req, res) {
   try {
     const updates = {};
+
     if (req.body.title !== undefined) {
       const trimmedTitle = req.body.title?.trim();
+
       if (!trimmedTitle) {
         return res.status(400).json({ message: 'Title cannot be empty' });
       }
+
       if (trimmedTitle.length > 160) {
         return res.status(400).json({ message: 'Title cannot exceed 160 characters' });
       }
+
       updates.title = trimmedTitle;
     }
 
@@ -220,7 +233,8 @@ export async function renameRecording(req, res) {
     return res.status(200).json({
       recording: formatRecordingSummary(updated),
     });
-  } catch {
+  } catch (error) {
+    console.error('Failed to update recording:', error.message);
     return res.status(500).json({ message: 'Failed to update recording' });
   }
 }
@@ -250,10 +264,12 @@ export async function deleteRecording(req, res) {
 
     if (conversations.length > 0) {
       const convIds = conversations.map((c) => c._id);
+
       await ChatMessage.deleteMany({
         conversation: { $in: convIds },
         user: req.user.id,
       });
+
       await ChatConversation.deleteMany({
         _id: { $in: convIds },
         user: req.user.id,
@@ -274,7 +290,8 @@ export async function deleteRecording(req, res) {
       message: 'Item and associated data deleted successfully',
       deletedId: req.params.id,
     });
-  } catch {
+  } catch (error) {
+    console.error('Failed to delete recording:', error.message);
     return res.status(500).json({ message: 'Failed to delete recording' });
   }
 }
@@ -302,35 +319,35 @@ export async function downloadOriginalFile(req, res) {
       });
     }
 
-    const fallbackName = `${sanitizeDownloadFilename(recording.title, 'file')}${
-      recording.fileExtension || ''
-    }`;
+    const fallbackName = `${sanitizeDownloadFilename(recording.title, 'file')}${recording.fileExtension || ''}`;
+
     const asciiFilename = sanitizeDownloadFilename(
       recording.originalFilename || fallbackName,
       fallbackName
     );
+
     const encodedFilename = encodeURIComponent(
       path.basename(recording.originalFilename || fallbackName)
     );
 
     res.setHeader('X-Content-Type-Options', 'nosniff');
-    res.setHeader(
-      'Content-Type',
-      recording.mimeType || 'application/octet-stream'
-    );
+    res.setHeader('Content-Type', recording.mimeType || 'application/octet-stream');
     res.setHeader(
       'Content-Disposition',
       `attachment; filename="${asciiFilename}"; filename*=UTF-8''${encodedFilename}`
     );
 
     const stream = fs.createReadStream(recording.localFilePath);
+
     stream.on('error', () => {
       if (!res.headersSent) {
         res.status(500).json({ message: 'Failed to stream original file.' });
       }
     });
+
     stream.pipe(res);
-  } catch {
+  } catch (error) {
+    console.error('Failed to download original file:', error.message);
     return res.status(500).json({ message: 'Failed to download original file' });
   }
 }
@@ -360,6 +377,7 @@ export async function downloadReportPdf(req, res) {
 
     const baseName = sanitizeDownloadFilename(recording.title, 'MinuteMind-Report')
       .replace(/\.[^/.]+$/, '');
+
     const fileName = `${baseName}-MinuteMind-Report.pdf`;
 
     res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -370,13 +388,16 @@ export async function downloadReportPdf(req, res) {
     );
 
     const pdfStream = generateAnalysisPdfStream(recording, analysis);
+
     pdfStream.on('error', () => {
       if (!res.headersSent) {
         res.status(500).json({ message: 'Failed to generate PDF report.' });
       }
     });
+
     pdfStream.pipe(res);
-  } catch {
+  } catch (error) {
+    console.error('Failed to generate PDF report:', error.message);
     return res.status(500).json({ message: 'Failed to generate PDF report' });
   }
 }
@@ -400,7 +421,8 @@ export async function getRecordingProgress(req, res) {
       processingProgress: recording.processingProgress,
       processingError: recording.processingError,
     });
-  } catch {
+  } catch (error) {
+    console.error('Failed to load recording progress:', error.message);
     return res.status(500).json({ message: 'Failed to load progress' });
   }
 }
@@ -421,10 +443,11 @@ export async function retryRecording(req, res) {
       recording.sourceType === 'document'
         ? 'Preparing your document'
         : 'Preparing your recording';
+
     recording.processingProgress = 5;
     recording.processingError = null;
-    await recording.save();
 
+    await recording.save();
     enqueueRecordingJob(recording._id);
 
     return res.status(200).json({
@@ -432,7 +455,8 @@ export async function retryRecording(req, res) {
       processingStage: recording.processingStage,
       processingProgress: recording.processingProgress,
     });
-  } catch {
+  } catch (error) {
+    console.error('Failed to retry recording:', error.message);
     return res.status(500).json({ message: 'Failed to retry processing' });
   }
 }
@@ -450,7 +474,8 @@ export async function cancelRecording(req, res) {
     }
 
     return res.status(200).json({ status: 'cancelled' });
-  } catch {
+  } catch (error) {
+    console.error('Failed to cancel recording:', error.message);
     return res.status(500).json({ message: 'Failed to cancel processing' });
   }
 }
