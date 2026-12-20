@@ -103,14 +103,12 @@ function Login() {
 
           <div>
             <div className="mm-startup-notice-title">
-              First Visit? A Quick Note
+              About Backend Availability
             </div>
 
             <p className="mm-startup-notice-text mb-0">
-              MinuteMind's backend may take a little extra time to start
-              after a period of inactivity. If your first login or request
-              takes longer than usual, please wait a moment and try again.
-              Once the service is active, everything works normally.
+              MinuteMind is currently hosted on a free-tier cloud container service. To conserve resources, the hosting provider automatically puts inactive containers to sleep. When you access the application after a period of inactivity, the backend needs to go through a cold start before it can process requests. This may cause a delay of approximately 60–90 seconds on the first visit. Once the backend is running, the application operates normally.
+              Thank you for your patience.
             </p>
           </div>
         </div>
