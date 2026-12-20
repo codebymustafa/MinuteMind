@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -18,14 +19,12 @@ function Login() {
   const { login, signup } = useAuth();
   const from = location.state?.from?.pathname || '/dashboard';
 
-  // Login state
   const [loginEmail, setLoginEmail] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
   const [showLoginPassword, setShowLoginPassword] = useState(false);
   const [loginError, setLoginError] = useState('');
   const [loginSubmitting, setLoginSubmitting] = useState(false);
 
-  // Signup state
   const [signupName, setSignupName] = useState('');
   const [signupEmail, setSignupEmail] = useState('');
   const [signupPassword, setSignupPassword] = useState('');
@@ -37,6 +36,7 @@ function Login() {
     e.preventDefault();
     setLoginError('');
     setLoginSubmitting(true);
+
     try {
       await login(loginEmail, loginPassword);
       navigate(from, { replace: true });
@@ -52,18 +52,21 @@ function Login() {
   const handleSignupSubmit = async (e) => {
     e.preventDefault();
     setSignupError('');
+
     if (signupPassword.length < 6) {
       setSignupError('Password must be at least 6 characters.');
       return;
     }
+
     setSignupSubmitting(true);
+
     try {
       await signup(signupName, signupEmail, signupPassword);
       navigate(from, { replace: true });
     } catch (err) {
       setSignupError(
         err.response?.data?.message ||
-          'Unable to create account. Please try again.'
+        'Unable to create account. Please try again.'
       );
     } finally {
       setSignupSubmitting(false);
@@ -83,14 +86,37 @@ function Login() {
           <div className="mm-auth-brand mx-auto mb-3">
             <AudioLines size={24} strokeWidth={2.2} />
           </div>
-          <h1 className="mm-auth-heading mb-1">Welcome to MinuteMind</h1>
+
+          <h1 className="mm-auth-heading mb-1">
+            Welcome to MinuteMind
+          </h1>
+
           <p className="mm-auth-subheading mb-0">
             Sign in to your account or create a new one to enter the Workspace
           </p>
         </div>
 
+        <div className="mm-startup-notice mx-auto mb-4" role="status">
+          <div className="mm-startup-notice-icon">
+            <Info size={19} />
+          </div>
+
+          <div>
+            <div className="mm-startup-notice-title">
+              First Visit? A Quick Note
+            </div>
+
+            <p className="mm-startup-notice-text mb-0">
+              MinuteMind's backend may take a little extra time to start
+              after a period of inactivity. If your first login or request
+              takes longer than usual, please wait a moment and try again.
+              Once the service is active, everything works normally.
+            </p>
+          </div>
+        </div>
+
         <div className="row g-4 justify-content-center align-items-stretch mm-auth-grid mx-auto">
-          {/* Left: Login Form */}
+
           <div className="col-12 col-lg-6">
             <motion.div
               className="mm-auth-card h-100 d-flex flex-column"
@@ -120,6 +146,7 @@ function Login() {
                   <label htmlFor="loginEmail" className="form-label mm-label">
                     Email address
                   </label>
+
                   <input
                     id="loginEmail"
                     type="email"
@@ -138,6 +165,7 @@ function Login() {
                   >
                     Password
                   </label>
+
                   <input
                     id="loginPassword"
                     type={showLoginPassword ? 'text' : 'password'}
@@ -157,6 +185,7 @@ function Login() {
                     checked={showLoginPassword}
                     onChange={(e) => setShowLoginPassword(e.target.checked)}
                   />
+
                   <label
                     htmlFor="loginShowPassword"
                     className="form-check-label mm-remember-label"
@@ -178,8 +207,12 @@ function Login() {
               <div className="mm-demo-notice mt-4" role="note">
                 <div className="d-flex align-items-start gap-2">
                   <Info size={17} className="mm-demo-notice-icon mt-1" />
+
                   <div>
-                    <div className="fw-bold mb-1">Judge Demo Credentials</div>
+                    <div className="fw-bold mb-1">
+                      Judge Demo Credentials
+                    </div>
+
                     <div className="mm-demo-creds">
                       <span>Email: ali@gmail.com</span>
                       <span>Password: ali123</span>
@@ -190,7 +223,6 @@ function Login() {
             </motion.div>
           </div>
 
-          {/* Right: Create Account Form */}
           <div className="col-12 col-lg-6">
             <motion.div
               className="mm-auth-card h-100 d-flex flex-column"
@@ -220,6 +252,7 @@ function Login() {
                   <label htmlFor="signupName" className="form-label mm-label">
                     Full Name
                   </label>
+
                   <input
                     id="signupName"
                     type="text"
@@ -235,6 +268,7 @@ function Login() {
                   <label htmlFor="signupEmail" className="form-label mm-label">
                     Email address
                   </label>
+
                   <input
                     id="signupEmail"
                     type="email"
@@ -253,6 +287,7 @@ function Login() {
                   >
                     Password
                   </label>
+
                   <input
                     id="signupPassword"
                     type={showSignupPassword ? 'text' : 'password'}
@@ -273,6 +308,7 @@ function Login() {
                     checked={showSignupPassword}
                     onChange={(e) => setShowSignupPassword(e.target.checked)}
                   />
+
                   <label
                     htmlFor="signupShowPassword"
                     className="form-check-label mm-remember-label"
