@@ -1,3 +1,4 @@
+
 import { useEffect } from 'react';
 import {
   BrowserRouter,
@@ -17,11 +18,58 @@ import Login from './pages/Login.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import RecentAnalyses from './pages/RecentAnalyses.jsx';
 
+const API_URL = 'https://minutemind-e7541.containers.snapdeploy.app/';
+
+function BackendWakeup() {
+  useEffect(() => {
+    let active = true;
+    let retryTimer;
+
+    const wakeBackend = async () => {
+      while (active) {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 15000);
+
+        try {
+          const response = await fetch(API_URL, {
+            method: 'GET',
+            cache: 'no-store',
+            signal: controller.signal,
+          });
+
+          if (response.ok) return;
+        } catch {
+          // Backend may still be starting.
+        } finally {
+          clearTimeout(timeout);
+        }
+
+        if (active) {
+          await new Promise((resolve) => {
+            retryTimer = setTimeout(resolve, 5000);
+          });
+        }
+      }
+    };
+
+    wakeBackend();
+
+    return () => {
+      active = false;
+      clearTimeout(retryTimer);
+    };
+  }, []);
+
+  return null;
+}
+
 function ScrollToTop() {
   const { pathname } = useLocation();
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+
   return null;
 }
 
@@ -67,6 +115,7 @@ function AnimatedRoutes() {
 function App() {
   return (
     <MotionConfig reducedMotion="user">
+      <BackendWakeup />
       <AuthProvider>
         <BrowserRouter>
           <ScrollToTop />
